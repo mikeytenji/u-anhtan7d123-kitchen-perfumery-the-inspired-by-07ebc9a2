@@ -1,4 +1,22 @@
+"""Kitchen-perfumery entry writer.
+
+The formula below is a single-bottle, no-leftover batch: the weighed
+concentrate plus perfumer's alcohol lands exactly on the finished mass,
+so nothing is scaled, split, or thrown away at the bench.  Note totals
+are stated beside every layer and re-added in the base line, letting a
+home perfumer audit the arithmetic before any material is opened.
+"""
+
 import os
+
+# Layer masses in grams; their sum is the whole concentrate.
+TOP_G = 0.40
+HEART_G = 0.76
+BASE_G = 2.44
+CONCENTRATE_G = 3.60
+ALCOHOL_G = 16.40
+FINISHED_G = 20.00
+STRENGTH_PCT = 18
 
 LINES = [
     "Santal 33-inspired DIY EDP (not Le Labo's), one bottle, no leftovers: 3.60g concentrate + 16.40g perfumer's alcohol = 20.00g at 18%. 0.01g scale.",
@@ -10,16 +28,30 @@ LINES = [
     "Safety: patch-test finished EDP on inner elbow 24h; wash off/stop if red/itchy/burning. Flammable: keep from flame/eyes/children/broken skin. Obey supplier IFRA Cat.4/allergen limits (cardamom/violet leaf/birch tar); max 18%.",
 ]
 
-TEXT = chr(10).join(LINES) + chr(10)
+
+def check_totals():
+    layers = round(TOP_G + HEART_G + BASE_G, 2)
+    batch = round(CONCENTRATE_G + ALCOHOL_G, 2)
+    assert layers == CONCENTRATE_G, layers
+    assert batch == FINISHED_G, batch
+    assert round(100 * CONCENTRATE_G / FINISHED_G) == STRENGTH_PCT
+
+
+def build_text():
+    check_totals()
+    text = chr(10).join(LINES) + chr(10)
+    assert 1 <= len(text) <= 1000, len(text)
+    return text
 
 
 def main():
+    text = build_text()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
     with open(path, "w", encoding="utf-8") as fh:
-        fh.write(TEXT)
-    print(path, len(TEXT), "chars")
+        fh.write(text)
+    print(path, len(text), "chars")
 
 
 if __name__ == "__main__":
