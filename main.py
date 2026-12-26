@@ -5,6 +5,8 @@ concentrate plus perfumer's alcohol lands exactly on the finished mass,
 so nothing is scaled, split, or thrown away at the bench.  Note totals
 are stated beside every layer and re-added in the base line, letting a
 home perfumer audit the arithmetic before any material is opened.
+The sandalwood accord pairs S. album oil with Polysantol/Javanol
+for creamy sandalwood depth, rounded by a creamy musk drydown.
 """
 
 import os
@@ -18,6 +20,7 @@ ALCOHOL_G = 16.40
 FINISHED_G = 20.00
 STRENGTH_PCT = 18
 
+# Diluted doses are labelled with their strength; actives are counted.
 LINES = [
     "Santal 33-inspired EDP (not Le Labo's): 3.60g concentrate + 16.40g perfumer's alcohol = 20.00g, 18%. 0.01g scale.",
     "TOP 0.34g: cardamom oil 0.30; violet leaf abs. 0.04 (potent).",
