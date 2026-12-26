@@ -28,7 +28,7 @@ LINES = [
     "BASE 2.70g: S. album sandalwood oil 1.05; Polysantol 0.22; Javanol 0.06; Atlas cedar 0.38; Iso E Super 0.30; ambroxan 0.14; ethylene brassylate 0.20; labdanum 10%/DPG 0.25; birch tar rect. 10%/DPG 0.10 (leather). 0.34+0.56+2.70=3.60g.",
     "Amber bottle (tared): warm 1/3 alcohol, water bath/no flame; dissolve ambroxan/ethylene brassylate/orris, add base/heart/top, rinse in rest, seal/label.",
     "Macerate 2 weeks cool/dark, shake daily week 1; strip-test, chill/filter if hazy, rest 72h; if harsh, rest another week.",
-    "Patch-test finished EDP on inner elbow 24h; stop/wash if red/itchy/burning. Flammable: no flame/eyes/children/broken skin. Obey supplier IFRA Cat.4/allergen limits (cardamom/violet leaf/birch tar/labdanum).",
+    "Patch-test finished EDP on inner elbow 24h; stop/wash if red/itchy/burning. Flammable: no flame/eyes/children/broken skin. Follow supplier IFRA Cat.4/allergen limits (cardamom/violet leaf/birch tar/labdanum).",
 ]
 
 
@@ -43,7 +43,7 @@ def check_totals():
 def build_text():
     check_totals()
     text = chr(10).join(LINES) + chr(10)
-    assert 1 <= len(text) <= 1000, len(text)
+    assert 1 <= len(text) <= 1000, (len(text), text[:40])
     return text
 
 
