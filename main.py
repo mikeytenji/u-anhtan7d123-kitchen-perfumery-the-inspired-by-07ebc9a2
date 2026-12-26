@@ -11,7 +11,7 @@ for creamy sandalwood depth, rounded by a creamy musk drydown.
 
 import os
 
-# Layer masses in grams; their sum is the whole concentrate.
+# Layer masses in grams; top + heart + base = the whole concentrate.
 TOP_G = 0.34
 HEART_G = 0.56
 BASE_G = 2.70
@@ -20,7 +20,7 @@ ALCOHOL_G = 16.40
 FINISHED_G = 20.00
 STRENGTH_PCT = 18
 
-# Diluted doses are labelled with their strength; actives are counted.
+# Diluted doses carry their strength label; actives are what count.
 LINES = [
     "Santal 33-inspired EDP (not Le Labo's): 3.60g concentrate + 16.40g perfumer's alcohol = 20.00g, 18%. 0.01g scale.",
     "TOP 0.34g: cardamom oil 0.30; violet leaf abs. 0.04 (potent).",
